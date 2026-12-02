@@ -1,0 +1,29 @@
+# Lineamientos del proyecto: qué leer y qué correr según el rol y los archivos que se tocan.
+# `lite lineamientos --rol <r> --archivos <a…>` los consulta. Roles: disenador, constructor, revisor,
+# seguridad, tester, explorador. `docs`: archivos o carpetas del repo; "<archivo>#<título>" apunta a una sección.
+# `rutas` vacío = aplica a todo el repo. `verificar`: comandos que corre el revisor.
+areas:
+  negocio:
+    # Reglas de negocio, decisiones de arquitectura y contexto del producto.
+    docs: [docs/negocio/reglas.md, docs/arq/]
+    rutas: []
+    roles: [disenador, revisor]
+    verificar: []
+  ui:
+    # Canon visual y componentes: cómo se ve y se arma una pantalla. (El link del sistema de diseño se suma solo.)
+    docs: [docs/estandares/ui-ux.md]
+    rutas: []
+    roles: [disenador, constructor, revisor]
+    verificar: []
+  ux:
+    # Flujos y comportamiento: journey, estados, mensajes.
+    docs: [docs/estandares/ui-ux.md]
+    rutas: []
+    roles: [disenador, revisor]
+    verificar: []
+  backend:
+    # Esquema, datos, API y reglas del servidor.
+    docs: [docs/arq/]
+    rutas: []
+    roles: [disenador, constructor, revisor, seguridad]
+    verificar: []

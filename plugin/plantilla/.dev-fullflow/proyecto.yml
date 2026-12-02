@@ -1,0 +1,63 @@
+# Configuración de dev-lite para este proyecto. Todo es opcional: lo que no declares, el plugin lo ignora.
+# Descomentá y completá sólo lo que uses. Este archivo lo edita una persona; la noche nunca lo toca.
+
+# id: mi-proyecto            # nombre corto del proyecto
+
+# repos:                     # repos del proyecto y cuáles publican a PROD
+#   - nombre: mi-repo
+#     push_prod: true        # false = un push a este repo no cuenta como PROD
+#     ramas_prod: [main]     # ramas que son PROD (default: main)
+
+# ramas_prod: [main]        # ramas PROD por defecto si un repo no declara las suyas (default: main)
+
+# entornos:
+#   prod:
+#     supabase_refs: []      # refs de los proyectos de Supabase que son PROD (sus escrituras piden OK de PROD)
+
+# circuito_prod:             # pasos que hay que cumplir antes de publicar
+#   - paso: sql              # "sql": las migraciones nuevas del RQ se aplican a PROD antes del push
+
+# sensible:
+#   rutas: []                # globs de rutas que exigen pasada de seguridad (p. ej. "supabase/migrations/**")
+
+# tests:
+#   unit: ""                 # tests del RQ; {archivos} = los archivos tocados (lo leen los agentes y la skill, no el código del plugin)
+#   e2e: ""                  # E2E del RQ; {specs} = los specs elegidos
+#   e2e_url: ""              # URL base del E2E (se pasa como E2E_URL y BASE_URL)
+#   unit_completa: ""        # suite unitaria completa (corrida nocturna)
+#   sql: ""                  # tests de base de datos (corrida nocturna)
+
+# modelos:                   # modelo (opus | sonnet) por agente de terceros; los agentes de rol no se tocan
+#   "pr-review-toolkit:code-reviewer": opus
+
+# noche:
+#   max_rq: 3                # RQ máximos por noche
+#   corte: "07:00"           # hora a partir de la cual no se empieza nada
+#   fijos: {}                # frecuencia de trabajos fijos: suite_completa, seguridad_completa, auditoria; "{}" apaga todos los fijos (sin la clave corren los de por defecto: suite y auditoría a diario, seguridad cada semana)
+#   necesita: []             # lo que la noche exige de esta PC: docker, supabase_local. Sin declararlo: ambos si hay tests.sql o datos.motor: supabase; si no, nada
+#   preparar: ""             # comando que prepara cada worktree (p. ej. npm ci)
+#   copiar: []               # archivos a copiar al worktree; tienen que estar en el .gitignore
+
+# agentes_externos:          # agentes que commitean sin el plugin (Lovable u otros)
+#   nombre: Lovable
+#   autores: []              # autores de git a auditar con lite auditar
+
+# lovable:                   # forma vieja de agentes_externos, todavía leída
+#   autores: []
+#   proyectos: {}
+
+# datos:
+#   motor: supabase          # motor de datos del proyecto (con "supabase" la noche exige Docker y Supabase local)
+#   migraciones: []          # globs de las carpetas de migraciones, si no son las habituales (**/migrations/**)
+
+# documentacion:             # base documental del proyecto (lite docs la lista, lite docs crear la arma)
+#   repo: ""                 # carpeta de otro repo donde viven los docs (absoluta o relativa); vacío = este repo
+#   rutas:                   # dentro de ese repo; estos son los defaults
+#     backlog: docs/backlog.md
+#     changelog: docs/log/changelog/
+#     negocio: docs/negocio/reglas.md       # motor y reglas de negocio
+#     arq: docs/arq/                        # decisiones de arquitectura, un ADR por archivo
+#     ui_ux: docs/estandares/ui-ux.md       # reglas de UI y UX
+
+# diseno:
+#   sistema: ""              # link https:// a un sistema de diseño hecho en Claude; o variable DEV_LITE_DISENO_URL

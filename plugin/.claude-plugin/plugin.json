@@ -1,0 +1,9 @@
+{
+  "name": "dev-lite",
+  "version": "0.1.0",
+  "description": "Superpowers nativo con compuerta de PROD, seguridad, modelos por rol, lineamientos y modo nocturno.",
+  "author": {
+    "name": "Nico Lopez"
+  },
+  "license": "UNLICENSED"
+}

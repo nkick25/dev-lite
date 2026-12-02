@@ -1,0 +1,16 @@
+{
+  "name": "dev-lite",
+  "owner": {
+    "name": "AHRAI Automation"
+  },
+  "metadata": {
+    "description": "Marketplace de dev-lite: Superpowers con compuerta de PROD, seguridad, modelos por rol, lineamientos y modo nocturno."
+  },
+  "plugins": [
+    {
+      "name": "dev-lite",
+      "source": "./plugin",
+      "description": "Superpowers nativo con compuerta de PROD, seguridad, modelos por rol, lineamientos y modo nocturno."
+    }
+  ]
+}
